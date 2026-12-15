@@ -1,0 +1,13 @@
+_case = cyl(0.042, 0.028, segs=36) | bevel("bottom_rim", 0.003) | mat("brushed_steel", color=(0.75,0.78,0.82), metallic=0.92, roughness=0.20)
+_bezel = pipe(0.044, 0.037, 0.008, segs=36) | bevel("top_rim", 0.002) | mat("chrome", color=(0.88,0.90,0.93), metallic=0.96, roughness=0.10)
+_dial = cyl(0.037, 0.004, segs=36) | mat("dial_face", color=(0.94,0.94,0.92), metallic=0.05, roughness=0.60)
+_needle = box(0.028, 0.003, 0.003) | rot(0,0,38) | add(cyl(0.005, 0.005, segs=16)) | mat("safety_red", color=(0.78,0.14,0.12), metallic=0.20, roughness=0.38)
+_stem = cyl(0.011, 0.014, segs=6) | add(cyl(0.008, 0.020, segs=20), at=(0,0,-0.014)) | rot(90,0,0) | mat("brass", color=(0.80,0.60,0.24), metallic=0.90, roughness=0.24)
+_plug = cyl(0.005, 0.008, segs=16) | rot(90,0,0) | mat("matte_polymer", color=(0.10,0.11,0.13), metallic=0.05, roughness=0.65)
+
+case = _case
+bezel = _bezel | move(0,0,0.014)
+dial = _dial | move(0,0,0.013)
+needle = _needle | move(0.006,0.004,0.016)
+stem = _stem | move(0,-0.046,0)
+plug = _plug | move(0,0.044,0)

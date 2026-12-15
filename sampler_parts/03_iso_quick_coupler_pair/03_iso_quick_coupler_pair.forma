@@ -1,0 +1,13 @@
+_rib = cyl(0.0018, 0.030, segs=8) | radial(24, r=0.028)
+_f_body = cyl(0.024, 0.020, segs=6) | bevel("top_rim", 0.002) | add(cyl(0.023, 0.055, segs=32), at=(0,0,0.032)) | cut(cyl(0.013, 0.080, segs=24), at=(0,0,0.020)) | mat("brushed_steel", color=(0.72,0.75,0.79), metallic=0.92, roughness=0.22)
+_sleeve = pipe(0.028, 0.023, 0.030, segs=32) | bevel("all", 0.002) | add(_rib) | mat("anodized_dark", color=(0.16,0.18,0.21), metallic=0.80, roughness=0.35)
+_brass_ring = pipe(0.025, 0.022, 0.006, segs=32) | mat("brass", color=(0.80,0.60,0.24), metallic=0.90, roughness=0.24)
+_tail = cyl(0.015, 0.022, segs=24) | add(thread(0.015, 0.017, 0.0035, 5), at=(0,0,-0.008)) | cut(cyl(0.009, 0.035, segs=20)) | mat("brass", color=(0.80,0.60,0.24), metallic=0.90, roughness=0.24)
+_m_body = cyl(0.022, 0.018, segs=6) | bevel("top_rim", 0.002) | add(revolve([(0.016,0),(0.016,0.022),(0.013,0.026),(0.016,0.030),(0.014,0.044),(0.011,0.048),(0.008,0.048),(0.008,0)], segs=32), at=(0,0,0.008)) | mat("chrome", color=(0.88,0.90,0.93), metallic=0.96, roughness=0.10)
+
+female = _f_body | move(0, -0.045, 0)
+sleeve = _sleeve | move(0, -0.045, 0.034)
+ring = _brass_ring | move(0, -0.045, 0.052)
+tail_f = _tail | move(0, -0.045, -0.020)
+male = _m_body | move(0, 0.045, 0)
+tail_m = _tail | move(0, 0.045, -0.018)

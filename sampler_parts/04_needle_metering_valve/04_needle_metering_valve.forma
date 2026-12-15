@@ -1,0 +1,14 @@
+_body = box(0.058, 0.046, 0.046) | bevel("all", 0.004, segs=2) | cut(cyl(0.010, 0.068, segs=24) | rot(0,90,0)) | mat("cast_iron", color=(0.24,0.26,0.29), metallic=0.78, roughness=0.40)
+_port = cyl(0.016, 0.012, segs=6) | add(pipe(0.013, 0.008, 0.014, segs=24), at=(0,0,0.010)) | rot(0,90,0) | mat("brass", color=(0.80,0.60,0.24), metallic=0.90, roughness=0.24)
+_bonnet = cyl(0.017, 0.014, segs=6) | bevel("top_rim", 0.002) | add(cyl(0.012, 0.022, segs=24), at=(0,0,0.016)) | add(cyl(0.015, 0.010, segs=6), at=(0,0,0.030)) | mat("brass", color=(0.80,0.60,0.24), metallic=0.90, roughness=0.24)
+_stem = cyl(0.006, 0.036, segs=20) | mat("chrome", color=(0.88,0.90,0.93), metallic=0.96, roughness=0.10)
+_spoke = box(0.072, 0.007, 0.007) | bevel("all", 0.0015)
+_wheel = pipe(0.040, 0.033, 0.010, segs=36) | bevel("all", 0.002) | add(_spoke) | add(_spoke | rot(0,0,90)) | add(cyl(0.011, 0.014, segs=20)) | mat("safety_red", color=(0.78,0.14,0.12), metallic=0.20, roughness=0.38)
+_cap_nut = cyl(0.007, 0.006, segs=6) | bevel("top_rim", 0.001) | mat("brass", color=(0.80,0.60,0.24), metallic=0.90, roughness=0.24)
+
+body = _body
+ports = _port | move(0.034,0,0) | add(_port | rot(0,180,0), at=(-0.034,0,0))
+bonnet = _bonnet | move(0,0,0.028)
+stem = _stem | move(0,0,0.072)
+wheel = _wheel | move(0,0,0.092)
+cap_nut = _cap_nut | move(0,0,0.101)
